@@ -1,0 +1,6 @@
+.venv/
+zephyrproject/
+zephyr-sdk-*/
+zephyr-sdk-*.tar.xz
+**/build/
+**/.cache/

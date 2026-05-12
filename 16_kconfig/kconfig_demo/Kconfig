@@ -1,0 +1,27 @@
+# Application-specific Kconfig options
+
+mainmenu "Kconfig Demo Application"
+
+config APP_SENSOR_INTERVAL
+	int "Sensor polling interval in milliseconds"
+	default 1000
+	range 100 10000
+	help
+	  How often to poll the sensor, in milliseconds.
+
+config APP_ENABLE_STATS
+	bool "Enable statistics collection"
+	default n
+	help
+	  When enabled, the application collects and reports
+	  min/max/average statistics.
+
+config APP_MAX_SAMPLES
+	int "Maximum number of samples to collect"
+	default 20
+	range 5 100
+	depends on APP_ENABLE_STATS
+	help
+	  Number of samples to collect before reporting statistics.
+
+source "Kconfig.zephyr"

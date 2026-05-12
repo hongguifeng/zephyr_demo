@@ -1,0 +1,17 @@
+/* Nucleo F411RE 设备树覆盖示例 */
+
+/ {
+	/* 自定义 chosen 节点 */
+	chosen {
+		app-uart = &usart2;
+	};
+
+	/* 定义自定义 LED 模式 */
+	app_config {
+		compatible = "gpio-leds";
+		blink_led: blink_led_0 {
+			gpios = <&gpioa 5 GPIO_ACTIVE_HIGH>;
+			label = "Blink LED";
+		};
+	};
+};
